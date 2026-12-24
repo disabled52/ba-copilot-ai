@@ -1,0 +1,76 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>BA-Copilot AI</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b0e13;color:#f5f7fb;font:15px/1.5 system-ui,sans-serif;--mint:#78f3cd;color-scheme:dark}main,header,nav{max-width:900px;margin:auto;padding:0 22px}header,.row,nav,button{display:flex;align-items:center;gap:12px}header{height:80px;font-weight:680;letter-spacing:-.6px;font-size:20px}header b{color:var(--mint)}button,a{color:inherit;cursor:pointer;text-decoration:none}button{border:none;background:none;font:inherit;padding:0;text-align:left;transition:.18s}button:hover,a:hover{color:var(--mint)}svg{width:23px;height:23px;flex-shrink:0;vertical-align:middle}.logo{background:var(--mint);color:#08241e;padding:7px;border-radius:12px}.logo svg{width:26px;height:26px}.push{margin-left:auto}.hero{position:relative;overflow:hidden;border-radius:24px;padding:35px;background:linear-gradient(112deg,#183531,#112326 60%,#121d27);border:1px solid #2a4845;isolation:isolate}canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-1}.tag{color:var(--mint);font-size:11px;font-weight:700;letter-spacing:1.6px;text-transform:uppercase}h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,4.7vw,46px);letter-spacing:-.045em;line-height:1.08;margin:13px 0 24px}h2{font-size:21px;letter-spacing:-.6px;margin:26px 0 14px}h3{font-size:18px;letter-spacing:-.4px}p,small{color:#aab3c1}small{font-size:13px}.btn{background:var(--mint);color:#08241e!important;border-radius:13px;font-weight:650;padding:12px 18px;justify-content:center}.btn:hover{filter:brightness(1.1)}.grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}.tile,.panel,.item{background:#151a22;border:1px solid #272e39;border-radius:19px;padding:20px}.tile{display:block;position:relative}.tile:hover,.item:hover{border-color:#62897e;transform:translateY(-2px)}.tile .arr{position:absolute;top:20px;right:18px;color:#919bad}.ico{color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);display:inline-grid;place-items:center;width:44px;height:44px;border-radius:14px;flex-shrink:0}.tile h3{margin:15px 0 3px}.tile p{font-size:14px}.item{margin-bottom:10px;width:100%;padding:14px 16px}.item span:nth-child(2){min-width:0}.item strong,.item small{display:block;text-overflow:ellipsis;overflow:hidden;white-space:nowrap}main{padding-bottom:125px}footer{position:fixed;bottom:0;background:#10141beb;backdrop-filter:blur(16px);border-top:1px solid #252b35;width:100%;padding-bottom:env(safe-area-inset-bottom)}nav{height:75px;justify-content:space-around}nav button{flex-direction:column;gap:4px;color:#929cae;font-size:12px;flex:1}.active,.link{color:var(--mint)}textarea,input{display:block;width:100%;font:inherit;padding:13px;border:1px solid #394553;background:#0e131a;color:inherit;border-radius:12px;margin:6px 0 16px;outline-color:var(--mint)}label{display:block;margin:10px 0;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65;font:15px/1.65 system-ui;margin:20px 0}.panel p{margin:8px 0 14px}.wrap{flex-wrap:wrap}.muted{color:#adb8ca;font-size:14px}.panel+.panel{margin-top:15px}.steps{display:flex;flex-direction:column;align-items:center;color:#78f3cd}.steps div{padding:10px 18px;text-align:center;border:1px solid #43796a;border-radius:10px;overflow-wrap:anywhere;max-width:100%}.tool{margin:22px 0}.tool h2{margin:0}.demo{margin-left:auto;color:var(--mint);font-size:14px}button:focus-visible{outline:2px solid var(--mint)}@media(max-width:600px){main,header{padding-inline:15px}header{height:65px;font-size:18px}.hero{padding:22px 18px}.hero h1{font-size:28px}.grid{gap:9px}.tile{padding:14px;min-height:145px}.tile .arr{right:11px;top:15px}.tile h3{font-size:16px;line-height:1.25}.tile p{font-size:12px}.panel{padding:14px}.btn{font-size:14px;padding:11px 14px}.ico{width:38px;height:38px}.tag{font-size:10px}h2{font-size:19px}.tool{flex-wrap:wrap}.hero canvas{opacity:.76}}
+button:disabled{opacity:.6;cursor:wait} #aiBox{margin:0 0 16px;border-color:#376456} #aiBox textarea{min-height:120px} #aistatus{margin:8px 0} 
+#board.full{position:fixed;inset:0;max-width:none;z-index:999;background:#121820;overflow:auto;margin:0;border-radius:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+body:has(.full){overflow:hidden}
+#board.full #viewport{max-height:calc(100dvh - 155px)}
+#viewport{cursor:grab;user-select:none;overscroll-behavior:contain}
+#viewport:active{cursor:grabbing}
+#viewport svg+svg{border-top:4px solid #acbcc9}
+#board .row{gap:7px;flex-wrap:wrap}
+#board button{font-size:14px;padding:8px 10px}
+#board .row+.row{margin-top:8px}
+#board #plus,#board #minus{font-size:20px}
+#readout{font-size:13px;color:#acc1c5}
+#memo{margin-top:16px}
+#memo p{color:#d2dbe4}
+#memo strong{display:block;color:var(--mint)}
+#memo button{margin:5px 0}
+
+.version-chip{margin-left:auto;font-size:12px;letter-spacing:0;font-weight:650;border:1px solid #344d49;background:#172b29;color:var(--mint);padding:5px 9px;border-radius:20px;gap:6px;white-space:nowrap;flex-shrink:0}
+.release-dot{width:7px;height:7px;background:var(--mint);border-radius:100%;display:inline-block;flex-shrink:0;box-shadow:0 0 9px #78f3cd66}
+.release-banner{display:flex;width:100%;text-align:left;background:#151e25;border:1px solid #30453f;border-radius:16px;padding:12px 15px;margin-top:16px;gap:12px}
+.release-banner:hover{border-color:var(--mint)}
+.release-icon{display:grid;place-items:center;width:39px;height:39px;background:#1e3832;border-radius:12px;color:var(--mint);flex:none}
+.release-icon svg{width:20px;height:20px}
+.release-copy{min-width:0;flex:1}
+.release-copy strong{display:flex;align-items:center;gap:8px;font-size:15px;flex-wrap:wrap}
+.release-copy small{display:block;color:#aab3c1;font-size:12px}
+.release-version{font-size:12px;font-weight:700;color:var(--mint);white-space:nowrap}
+.release-heading{margin:24px 0}
+.release-heading h2{margin:6px 0;font-size:30px}
+.release-timeline{border-left:1px solid #34463f;margin-left:7px;padding-left:17px}
+.release-entry{position:relative;margin:0 0 16px}
+.release-marker{position:absolute;width:10px;height:10px;left:-23px;top:24px;background:#46554f;border:2px solid #0b0e13;border-radius:100%}
+.release-marker.latest{background:var(--mint);box-shadow:0 0 0 3px #78f3cd22}
+.release-meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;font-size:12px}
+.release-meta time{color:#939eaf;margin-left:auto}
+.release-current{color:var(--mint);font-size:11px;background:#1d3730;padding:3px 7px;border-radius:6px}
+.release-entry ul{padding-left:19px;margin:12px 0 0;color:#c5cfdd}
+.release-entry li+li{margin-top:8px}
+.release-entry li::marker{color:#78f3cd}
+@media(max-width:390px){header{gap:9px}header>button:first-child{gap:7px;font-size:17px}.version-chip{padding:4px 7px}.release-meta time{margin-left:0}}
+</style>
+<script src="https://telegram.org/js/telegram-web-app.js" defer></script>
+<header></header><main></main><footer><nav></nav></footer>
+<style>
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}
+summary{cursor:pointer;color:var(--mint);padding:16px 0}
+#viewport{margin:18px 0 0;background:white;overflow:auto;max-height:62vh;border-radius:12px}
+#viewport svg{height:auto;max-width:none;display:block}
+#plus,#minus,#fit,#exports button{background:#242d38;padding:8px 12px;border-radius:10px;font-size:14px}
+#plus,#minus{font-size:20px;line-height:1}
+#err,#aistatus{color:#ffb48a}
+#legend{font-size:13px}
+@media(max-width:620px){.duo{display:block}#as,#to{font-size:13px;padding:8px}#plus,#minus,#fit{padding:7px}.panel .row{gap:7px}}
+button:disabled{opacity:.6;cursor:wait} #aiBox{margin:0 0 16px;border-color:#376456} #aiBox textarea{min-height:120px} #aistatus{margin:8px 0} 
+#board.full{position:fixed;inset:0;max-width:none;z-index:999;background:#121820;overflow:auto;margin:0;border-radius:0;padding:16px;padding-top:max(16px,env(safe-area-inset-top))}
+body:has(.full){overflow:hidden}
+#board.full #viewport{max-height:calc(100dvh - 155px)}
+#viewport{cursor:grab;user-select:none;overscroll-behavior:contain}
+#viewport:active{cursor:grabbing}
+#viewport svg+svg{border-top:4px solid #acbcc9}
+#board .row{gap:7px;flex-wrap:wrap}
+#board button{font-size:14px;padding:8px 10px}
+#board .row+.row{margin-top:8px}
+#board #plus,#board #minus{font-size:20px}
+#readout{font-size:13px;color:#acc1c5}
+#memo{margin-top:16px}
+#memo p{color:#d2dbe4}
+#memo strong{display:block;color:var(--mint)}
+#memo button{margin:5px 0}
+</style>
+<script defer src="report.js?v=5.1"></script><script src="map.js?v=5.1" defer></script>
+<script src="changelog.js?v=5.1" defer></script>
+<script src="app.js?v=5.1" defer></script></html>
